@@ -54,6 +54,24 @@ SDK подключён в `index.html`. В Telegram приложение выз�
 
 Официальные инструкции: [Telegram Mini Apps](https://core.telegram.org/bots/webapps), [публикация GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
+## Кнопка в любом чате Telegram
+
+1. В [@BotFather](https://t.me/BotFather) включите inline-режим командой `/setinline`, выберите `@lerahappynewyearbot` и задайте подсказку «Открытка для Леры».
+2. В настройках бота включите Main Mini App с адресом `https://ribi-roid.github.io/new-year-photo-mosaic/`. Кнопка в сообщении открывает ссылку `https://t.me/lerahappynewyearbot?startapp`.
+3. Получите токен бота у BotFather. Храните его в секрете и не добавляйте в GitHub или сообщения.
+4. На компьютере в PowerShell из папки проекта запустите сервер бота с Node.js 18 или новее.
+
+```powershell
+$env:BOT_TOKEN = Read-Host "Введите токен бота"
+node inline-bot.cjs
+```
+
+5. Пока процесс работает, введите `@lerahappynewyearbot` и пробел в любом чате, выберите результат «Открытка для Леры» и отправьте его. Под сообщением появится кнопка.
+
+Для круглосуточной работы запустите `node inline-bot.cjs` на хостинге с постоянно работающим процессом и задайте `BOT_TOKEN` в его переменных окружения. GitHub Pages обслуживает только сайт и не запускает Node.js. Одновременно должен работать один экземпляр бота. Остановить локальный процесс можно Ctrl+C.
+
+Документация [Inline Bots](https://core.telegram.org/bots/inline).
+
 ## Проверка
 
 ```powershell
